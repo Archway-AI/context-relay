@@ -1,7 +1,6 @@
 # Context Relay
 
 [![CI](https://github.com/Archway-AI/context-relay/actions/workflows/ci.yml/badge.svg)](https://github.com/Archway-AI/context-relay/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/@archwayai/context-relay.svg)](https://www.npmjs.com/package/@archwayai/context-relay)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Token savings without throwing away evidence.**
@@ -17,14 +16,16 @@ reduction after targeted raw retrieval, with exact raw retrieval preserved.
 
 Context Relay requires Node.js 22 or newer and has no runtime dependencies.
 
-Install the package:
+Install from source (npm registry publishing for `@archwayai/context-relay` is upcoming):
 
 ```bash
-npm install -g @archwayai/context-relay
+git clone https://github.com/Archway-AI/context-relay.git
+cd context-relay
+npm link
 context-relay --help
 ```
 
-Run from source:
+Or run directly without linking:
 
 ```bash
 npm test

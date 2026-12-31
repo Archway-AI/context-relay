@@ -2392,7 +2392,7 @@ describe("context-relay CLI", () => {
     // Copilot's suggested remedy was a DENYLIST, /[\\'"\r\n;&|<>()#`]/. It closes the first
     // five above and misses the last six - measured, not assumed. Recorded here so the
     // rejection is not re-litigated: naming dangerous characters fails OPEN on the one you
-    // forgot, which is the same argument ARC-2109 uses against dangerous-flag denylists.
+    // forgot, the same argument used against dangerous-flag denylists.
     const copilotDenylist = /[\\'"\r\n;&|<>()#`]/;
     const missedByDenylist = ["/opt/$HOME", "/opt/*", "~/x", "/opt/{a,b}", "/opt/?", "/opt/!x"];
     for (const token of missedByDenylist) {

@@ -38,7 +38,7 @@ wrapped, mutating, or too complex to rewrite safely. **Known exceptions:** a few
 allowlisted git subcommands accept flags that write a file or run a command -
 `git grep -O<cmd>` / `--open-files-in-pager=<cmd>`, and `--output=<file>` on
 `git diff` / `log` / `show`. These are wrapped today despite being mutating;
-tracked in ARC-2109. Wrapping never changes what runs (a refusal passes the
+a per-subcommand safe-flag allowlist is planned as a follow-up. Wrapping never changes what runs (a refusal passes the
 command through unmodified rather than blocking it), so the effect is that such
 a command's output is compressed rather than shown in full. Examples include `ssh`,
 `sudo`, `curl`, `gh auth`, `git push`, `git commit`, `npm init`,
