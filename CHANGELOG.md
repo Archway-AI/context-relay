@@ -20,7 +20,7 @@
   empty, templated and placeholder values (`password=********`, `password: ""`,
   `${{ secrets.X }}`, `[FILTERED]`, `<redacted>`, `<your-api-key>`,
   `password: null`, `api_key=,`) are relayed instead of destroying the whole
-  command output — including `git log` in this repository, whose own commit
+  command output, including `git log` in this repository, whose own commit
   messages describe the label shapes being detected.
 - Consumes quoted values whole, so a multi-word passphrase no longer leaves its
   tail behind after redaction, and covers an opening quote with no closing quote
@@ -38,7 +38,7 @@
   `(sensitive value)`, `16 bytes`, `(set)`, `undefined`, `unset`, `N/A`.
 - Keeps a digest readable when it carries a short non-credential prefix
   (`sha=<40 hex>`), which the opaque-token pass previously destroyed.
-- Blocked envelopes relay no content from the blocked output — command, exit
+- Blocked envelopes relay no content from the blocked output: command, exit
   code, counts and the artifact marker only.
 - Exempts hex runs from generic redaction only at real digest lengths (32, 40,
   64), so hex secrets of other lengths, such as a 48-character HMAC signing key,
@@ -70,7 +70,7 @@
   backslash. Sibling keys at the same indent are preserved. Where a value
   continues by indentation or a backslash, this makes an under-consuming pattern
   a loss of context rather than a leak of residue into a stored artifact. It does
-  not cover a value continued by a delimiter the indent rule cannot see — a
+  not cover a value continued by a delimiter the indent rule cannot see. A
   heredoc body sits at equal indent and still reaches the artifact, on this and
   every prior version. See `docs/limitations.md`.
 
